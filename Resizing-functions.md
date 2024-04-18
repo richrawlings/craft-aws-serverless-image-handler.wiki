@@ -1,4 +1,4 @@
-### Extract
+### extract()
 
 Extract / crop a region of the image.
 
@@ -27,7 +27,7 @@ Extract / crop a region of the image.
 
 ---
 
-### Extend
+### extend()
 
 Extend / pad / extrude one or more edges of the image with either the provided background colour or pixels derived from the image. This operation will always occur after resizing and extraction, if any.
 
@@ -67,7 +67,7 @@ Extend / pad / extrude one or more edges of the image with either the provided b
 
 ---
 
-### Resize
+### resize()
 
 Resize image to width, height or width x height.
 
@@ -114,7 +114,7 @@ Refer to the [Sharp documentation](https://sharp.pixelplumbing.com/api-resize#re
 
 ---
 
-### Trim
+### trim()
 
 Trim pixels from all edges that contain values similar to the given background colour, which defaults to that of the top-left pixel.
 
