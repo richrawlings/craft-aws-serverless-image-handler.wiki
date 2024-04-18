@@ -6,7 +6,9 @@ Extract / crop a region of the image.
 - Use extract after resize for post-resize extraction
 - Use extract twice and resize once for extract-then-resize-then-extract in a fixed operation order
 
-#### Options
+<br>
+
+**Options**
 
 | Option | Type | Description                 |
 |:-------|:----:|:----------------------------|
@@ -15,7 +17,9 @@ Extract / crop a region of the image.
 | width  | int  | Width of region to extract  |
 | height | int  | Height of region to extract |
 
-#### Example: Extract a 100x100 portion of an image, 20 pixels from the top left
+<br>
+
+**Example:** Extract a 100x100 portion of an image, 20 pixels from the top left
 
 ```
 {{ craft.awsServerlessImageHandler.extract(20, 20, 100, 100).cloudFrontUrl(image) }}
@@ -27,7 +31,9 @@ Extract / crop a region of the image.
 
 Extend / pad / extrude one or more edges of the image with either the provided background colour or pixels derived from the image. This operation will always occur after resizing and extraction, if any.
 
-#### Options
+<br>
+
+**Options**
 
 | Option     |      Type       | Description                                                                                                     |
 |:-----------|:---------------:|:----------------------------------------------------------------------------------------------------------------|
@@ -38,7 +44,9 @@ Extend / pad / extrude one or more edges of the image with either the provided b
 | extendWith |     string      | Optional: Populate new pixels using one of: `background`, `copy`, `repeat`, `mirror` (defaults to `background`) |
 | background | string / object | Optional: Background colour (defaults to black with no transparency e.g. `{r: 0, g: 0, b: 0, alpha: 1}` )       |
 
-#### Example: Resize to 140 pixels wide, then add 10 transparent pixels to the top, left and right edges and 20 to the bottom edge
+<br>
+
+**Example:** Resize to 140 pixels wide, then add 10 transparent pixels to the top, left and right edges and 20 to the bottom edge
 
 ```
 {{ craft.awsServerlessImageHandler.resize(140).extend(10, 10, 20, 10, {
@@ -49,7 +57,9 @@ Extend / pad / extrude one or more edges of the image with either the provided b
 }).cloudFrontUrl(image) }}
 ```
 
-#### Example: Add a row of 10 red pixels to the bottom
+<br>
+
+**Example:** Add a row of 10 red pixels to the bottom
 
 ```
 {{ craft.awsServerlessImageHandler.extend(null, null, 10, null, 'red').cloudFrontUrl(image) }}
@@ -71,7 +81,9 @@ When both a width and height are provided, the possible methods by which the ima
 
 Refer to the [Sharp documentation](https://sharp.pixelplumbing.com/api-resize#resize) for further details and options.
 
-#### Options
+<br>
+
+**Options**
 
 | Option             |      Type       | Description                                                                                                                                                       |
 |:-------------------|:---------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -84,17 +96,17 @@ Refer to the [Sharp documentation](https://sharp.pixelplumbing.com/api-resize#re
 | withoutEnlargement |      bool       | Optional: Do not scale up if the width or height are already less than the target dimensions                                                                      |
 | withoutReduction   |      bool       | Optional: Do not scale down if the width or height are already greater than the target dimensions                                                                 |
 
-##
+<br>
 
-#### Example: Resize to 100 pixels wide, maintaining aspect ratio
+**Example:** Resize to 100 pixels wide, maintaining aspect ratio
 
 ```
 {{ craft.awsServerlessImageHandler.resize(100).cloudFrontUrl(image) }}
 ```
 
-##
+<br>
 
-#### Example: Resize to 100x100 cropped square
+**Example:** Resize to 100x100 cropped square
 
 ```
 {{ craft.awsServerlessImageHandler.resize(100, 100, 'cover').cloudFrontUrl(image) }}
@@ -102,14 +114,16 @@ Refer to the [Sharp documentation](https://sharp.pixelplumbing.com/api-resize#re
 
 ---
 
-## Trim
+### Trim
 
 Trim pixels from all edges that contain values similar to the given background colour, which defaults to that of the top-left pixel.
 
 - Images with an alpha channel will use the combined bounding box of alpha and non-alpha channels.
 - If the result of this operation would trim an image to nothing then no change is made.
 
-#### Options
+<br>
+
+**Options**
 
 | Option     |      Type       | Description                                                                                           |
 |:-----------|:---------------:|:------------------------------------------------------------------------------------------------------|
@@ -117,19 +131,23 @@ Trim pixels from all edges that contain values similar to the given background c
 | threshold  |       int       | Optional: Allowed difference from the above colour, a positive number (defaults to `10`)              |
 | lineArt    |      bool       | Optional: Does the input more closely resemble line art (e.g. vector) rather than being photographic? |
 
-#### Example: Trim pixels with a colour similar to that of the top-left pixel
+**Example:** Trim pixels with a colour similar to that of the top-left pixel
 
 ```
 {{ craft.awsServerlessImageHandler.trim().cloudFrontUrl(image) }}
 ```
 
-#### Example: Trim pixels with the exact same colour as that of the top-left pixel
+<br>
+
+**Example:** Trim pixels with the exact same colour as that of the top-left pixel
 
 ```
 {{ craft.awsServerlessImageHandler.trim(null, 0).cloudFrontUrl(image) }}
 ```
 
-#### Example: Assume input is line art and trim only pixels with a similar colour to red
+<br>
+
+**Example:** Assume input is line art and trim only pixels with a similar colour to red
 
 ```
 {{ craft.awsServerlessImageHandler.trim("#FF0000", null, true).cloudFrontUrl(image) }}
