@@ -4,7 +4,7 @@ This plugin implements the [Serverless Image Handler](https://aws.amazon.com/sol
 
 To quote AWS...
 
-```Serverless Image Handler on AWS creates a serverless architecture to provide cost-effective image processing and CDN delivery in the cloud. The architecture combines AWS services with [Sharp](https://sharp.pixelplumbing.com/), a powerful open-source image processing software, and is optimised for dynamic 'on-the-fly' image manipulation.```
+``Serverless Image Handler on AWS creates a serverless architecture to provide cost-effective image processing and CDN delivery in the cloud. The architecture combines AWS services with [Sharp](https://sharp.pixelplumbing.com/), a powerful open-source image processing software, and is optimised for dynamic 'on-the-fly' image manipulation.``
 
 ### Benefits
 
