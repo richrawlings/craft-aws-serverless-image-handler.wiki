@@ -1,5 +1,3 @@
-# Get started
-
 ### Introduction
 
 This plugin implements the [Serverless Image Handler](https://aws.amazon.com/solutions/implementations/serverless-image-handler/) service from AWS into [Craft CMS](https://craftcms.com/) (version 4 and above).
